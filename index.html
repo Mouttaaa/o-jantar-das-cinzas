@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Jantar das Cinzas</title>
+<meta name="description" content="O site da partida: a ficha e as escolhas de cada jogador, no celular.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<noscript><p class="aviso">O site do jogo precisa do JavaScript ligado.</p></noscript>
+
+<!-- o menu: os oito suspeitos e os detetives (o mapa da TV e a tela do mestre ficam no computador: ../tv.html e ../mestre.html) -->
+<main id="inicio" class="tela inicio" hidden>
+  <header class="inicio-topo">
+    <h1>O Jantar das Cinzas</h1>
+    <p class="inicio-casa">Mansão Vermucci</p>
+  </header>
+  <section aria-labelledby="t-elenco">
+    <h2 id="t-elenco">Escolha o seu personagem</h2>
+    <p class="nota">Cada um abre só a própria ficha. Não espie a dos outros.</p>
+    <ul class="elenco" id="elenco"></ul>
+  </section>
+</main>
+
+<!-- o celular de um jogador: a ficha e os turnos -->
+<main id="jogador" class="tela jogador" hidden>
+  <header class="jog-topo">
+    <div>
+      <h1 id="jog-nome"></h1>
+      <p class="jog-quarto" id="jog-quarto"></p>
+    </div>
+    <nav class="abas" aria-label="Partes da ficha">
+      <button class="aba" type="button" data-aba="turnos" aria-pressed="true">Turnos</button>
+      <button class="aba" type="button" data-aba="ficha" aria-pressed="false">Ficha</button>
+    </nav>
+  </header>
+  <section id="aba-turnos" class="aba-corpo" aria-label="Turnos"></section>
+  <section id="aba-ficha" class="aba-corpo" aria-label="Ficha" hidden></section>
+  <footer class="jog-pe"><a href="#/" id="trocar">Trocar de personagem</a></footer>
+</main>
+
+<script src="jogo.js"></script>
+</body>
+</html>
