@@ -19,7 +19,7 @@ const inicio = async () => {
 
 // ---------- a ficha do jogador ----------
 let ficha = null, escolhas = {}, marcada = {}, abertura = null;
-const det = () => ficha.id === 'detetives';
+const det = () => !!ficha.rodadas; // a Strand e o Castellan têm rodadas; os suspeitos, turnos
 const partes = () => (det() ? ficha.rodadas : ficha.turnos); // os turnos de um suspeito, as rodadas dos detetives
 const salva = () => guarda.pôr(`jantar:${ficha.id}`, escolhas);
 // a abertura dos detetives já vem aberta: é o que eles recebem ao chegar
