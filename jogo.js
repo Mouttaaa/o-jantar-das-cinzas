@@ -18,7 +18,7 @@ const inicio = async () => {
 };
 
 // ---------- a ficha do jogador ----------
-let ficha = null, escolhas = {}, marcada = {};
+let ficha = null, escolhas = {}, marcada = {}, abertura = null;
 const det = () => ficha.id === 'detetives';
 const partes = () => (det() ? ficha.rodadas : ficha.turnos); // os turnos de um suspeito, as rodadas dos detetives
 const salva = () => guarda.pôr(`jantar:${ficha.id}`, escolhas);
@@ -26,7 +26,7 @@ const salva = () => guarda.pôr(`jantar:${ficha.id}`, escolhas);
 const abertos = () => escolhas.abertos ?? (det() ? 1 : 0);
 
 const desenhaFicha = () => {
-  $('aba-ficha').innerHTML = `<div class="ficha-sub">${ficha.sub.map((s) => `<p>${s}</p>`).join('')}</div>
+  $('aba-ficha').innerHTML = `${det() ? '' : `<img class="ficha-retrato" src="retratos/${ficha.id}.jpg" alt="Retrato de ${ficha.nome}" width="600" height="800">`}<div class="ficha-sub">${ficha.sub.map((s) => `<p>${s}</p>`).join('')}</div>
     ${det() ? '' : '<p class="legenda">Cores fixas no texto: <span class="c-l">lugar</span>, <span class="c-o">objeto-chave</span>, <span class="c-s">ação secreta</span>, <span class="c-v">crime e objetivo</span>, <span class="c-i">instrução de jogo</span>.</p>'}
     ${ficha.ficha.map((c) => `<section class="caixa ${c.cls}"><h2>${c.titulo}</h2>${c.itens.length > 1 ? `<ul>${c.itens.map((i) => `<li>${i}</li>`).join('')}</ul>` : `<div>${c.itens[0]}</div>`}</section>`).join('')}`;
 };
@@ -89,11 +89,23 @@ const proxima = (lista) => {
   return `<div class="proxima"><p>${quando}</p><button type="button" class="btn btn--secundario" data-abrir="${n + 1}">Abrir ${p.abrir}</button></div>`;
 };
 
+// a abertura do suspeito (11/12): quem você é, a história e os convidados, antes do Turno 1 (dados/abertura.json)
+const aberturaHtml = () => {
+  if (!abertura) return '';
+  return `<section class="abertura-jogo">
+    <div class="voce"><img src="retratos/${ficha.id}.jpg" alt="" width="600" height="800"><div><p class="nota">Esta noite, você é</p><h2>${ficha.nome}</h2><p>${ficha.sub.join(', ')}</p><p class="nota">${ficha.quarto}</p></div></div>
+    <div class="leia"><p>Antes do Turno 1, leia a sua ficha inteira: quem você é, os seus segredos e o que você quer esta noite.</p><button type="button" class="btn btn--primario" data-ir-ficha>Ler a minha ficha</button></div>
+    <h3>A história</h3><div class="texto sinopse">${abertura.sinopse}</div>
+    <h3>Os convidados</h3><ul class="convidados">${abertura.convidados.map((c) => `<li${c.id === ficha.id ? ' class="eu"' : ''}><img src="${c.retrato}" alt="" width="600" height="800" loading="lazy"><p><b>${c.nome}</b><br><span class="nota">${c.laco}, ${c.idade} anos</span></p></li>`).join('')}</ul>
+  </section>`;
+};
+
 const desenhaPartes = () => {
   const lista = partes().slice(0, abertos());
   const ult = lista[lista.length - 1];
-  const vazio = det() ? '' : '<div class="vazio"><h2>A noite ainda não começou</h2><p>Enquanto isso, leia a sua ficha.</p></div>';
-  $('aba-turnos').innerHTML = (ult ? '' : vazio) + proxima(lista) + (ult ? [ult, ...lista.slice(0, -1).reverse()].map((t) => parte(t, t === ult)).join('') : '');
+  // antes do Turno 1, a abertura; depois, ela fica no fim, fechada, para reler
+  const ab = det() ? '' : ult ? `<details class="turno"><summary><span class="turno-resumo">A abertura</span> <span class="nota">a história e os convidados</span></summary>${aberturaHtml()}</details>` : aberturaHtml();
+  $('aba-turnos').innerHTML = (ult ? '' : ab) + proxima(lista) + (ult ? [ult, ...lista.slice(0, -1).reverse()].map((t) => parte(t, t === ult)).join('') + ab : '');
   // o botão de abrir o próximo fica logo depois do turno atual
   const pr = $('aba-turnos').querySelector('.proxima'), at = $('aba-turnos').querySelector('.turno--atual');
   if (pr && at) at.after(pr);
@@ -109,6 +121,7 @@ $('aba-turnos').addEventListener('click', (e) => {
     if (document.querySelector('.turno--atual .envelope') && navigator.vibrate) navigator.vibrate([160, 90, 160]);
   }
   if (env) { escolhas[`env-${env.dataset.envelope}`] = true; salva(); desenhaPartes(); }
+  if (e.target.closest('[data-ir-ficha]')) { document.querySelector('[data-aba="ficha"]').click(); window.scrollTo({ top: 0 }); }
 });
 document.querySelectorAll('.aba').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('.aba').forEach((x) => x.setAttribute('aria-pressed', x === b));
@@ -123,6 +136,7 @@ const jogador = async (id) => {
     $('aba-turnos').innerHTML = '<div class="vazio"><h2>Ficha não encontrada</h2><p><a href="#/">Volte ao menu</a> e escolha o seu personagem.</p></div>'; return;
   }
   escolhas = guarda.ler(`jantar:${id}`, {}); marcada = {};
+  if (!det() && !abertura) { try { abertura = await (await fetch('dados/abertura.json')).json(); } catch (e) { /* sem a abertura, o celular segue com a ficha e os turnos */ } }
   $('jog-nome').textContent = ficha.nome; $('jog-quarto').textContent = ficha.quarto;
   document.querySelector('[data-aba="turnos"]').textContent = det() ? 'Rodadas' : 'Turnos';
   document.title = `${ficha.nome}, O Jantar das Cinzas`;

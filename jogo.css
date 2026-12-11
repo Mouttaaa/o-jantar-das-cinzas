@@ -133,3 +133,21 @@ details.turno > :not(summary) + :not(summary) { margin-top: var(--space-md); }
 .caixa table { border-collapse: collapse; font-size: var(--text-sm); width: 100%; }
 .caixa th, .caixa td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .caixa th { font-weight: 500; color: var(--color-ink); }
+
+/* a abertura do suspeito, antes do Turno 1 (11/12): quem você é, a história e os convidados */
+.abertura-jogo { display: grid; gap: var(--space-md); }
+.abertura-jogo h3 { font-size: var(--text-xl); margin-top: var(--space-sm); }
+.voce { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-md); align-items: center; }
+.voce img, .ficha-retrato { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.voce h2 { font-size: var(--text-2xl); line-height: 1.05; margin: var(--space-3xs) 0 var(--space-2xs); }
+.voce p { color: var(--color-ink-2); }
+.leia { display: grid; gap: var(--space-sm); justify-items: start; padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.leia p { color: var(--color-ink-2); }
+.sinopse p { margin-bottom: var(--space-xs); }
+.convidados { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); }
+.convidados li { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+.convidados img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.convidados p { font-size: var(--text-sm); line-height: 1.35; }
+.convidados b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-md); }
+.convidados .eu img { box-shadow: 0 0 0 2px var(--color-accent); }
+.ficha-retrato { width: 9rem; }
