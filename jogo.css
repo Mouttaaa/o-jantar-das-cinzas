@@ -154,3 +154,12 @@ details.turno > :not(summary) + :not(summary) { margin-top: var(--space-md); }
 
 .volta-menu { margin-top: var(--space-md); }
 .volta-menu a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* o rodapé da ficha: trocar de personagem e recomeçar (com confirmação) */
+.jog-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); }
+.jog-pe > a { display: inline-flex; align-items: center; min-height: 44px; }
+.pe-botao { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; cursor: pointer; transition: color var(--dur-micro) var(--ease-out); }
+.pe-botao:hover { color: var(--color-ink); }
+.pe-botao:active { color: var(--color-accent); }
+.certeza { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.certeza p { flex-basis: 100%; color: var(--color-ink-2); }

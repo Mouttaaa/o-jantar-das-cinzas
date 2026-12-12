@@ -131,7 +131,17 @@ document.querySelectorAll('.aba').forEach((b) => b.addEventListener('click', () 
   $('aba-turnos').hidden = b.dataset.aba !== 'turnos'; $('aba-ficha').hidden = b.dataset.aba !== 'ficha';
 }));
 
+// recomeçar (11/12): apaga as escolhas do personagem aberto neste celular, só depois de confirmar
+const pergunta = (sim) => { $('recomeca').hidden = sim; $('recomeca-certeza').hidden = !sim; };
+$('recomeca').addEventListener('click', () => { if (!ficha) return; $('recomeca-quem').textContent = ficha.nome; pergunta(true); $('recomeca-nao').focus(); });
+$('recomeca-nao').addEventListener('click', () => { pergunta(false); $('recomeca').focus(); });
+$('recomeca-sim').addEventListener('click', () => {
+  escolhas = {}; marcada = {}; salva(); desenhaPartes(); pergunta(false);
+  document.querySelector('[data-aba="turnos"]').click(); window.scrollTo({ top: 0 });
+});
+
 const jogador = async (id) => {
+  pergunta(false);
   if (ficha && ficha.id === id) return;
   ficha = null; $('jog-nome').textContent = ''; $('jog-quarto').textContent = '';
   $('aba-turnos').innerHTML = '<p class="nota">Abrindo a sua ficha.</p>'; $('aba-ficha').innerHTML = '';

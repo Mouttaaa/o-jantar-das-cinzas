@@ -42,7 +42,15 @@
   </header>
   <section id="aba-turnos" class="aba-corpo" aria-label="Turnos"></section>
   <section id="aba-ficha" class="aba-corpo" aria-label="Ficha" hidden></section>
-  <footer class="jog-pe"><a href="#/" id="trocar">Trocar de personagem</a></footer>
+  <footer class="jog-pe">
+    <a href="#/" id="trocar">Trocar de personagem</a>
+    <button type="button" class="pe-botao" id="recomeca">Recomeçar a partida</button>
+    <div class="certeza" id="recomeca-certeza" hidden>
+      <p>Apagar tudo o que <span id="recomeca-quem"></span> já escolheu neste celular? Não dá para desfazer.</p>
+      <button type="button" class="btn btn--primario" id="recomeca-sim">Apagar e recomeçar</button>
+      <button type="button" class="btn btn--secundario" id="recomeca-nao">Cancelar</button>
+    </div>
+  </footer>
 </main>
 
 <script src="jogo.js"></script>
