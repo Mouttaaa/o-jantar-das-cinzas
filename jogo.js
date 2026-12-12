@@ -8,12 +8,15 @@ const guarda = { // localStorage pode falhar (aba anônima): o jogo segue, só n
 };
 
 // ---------- o menu ----------
-const inicio = async () => {
+// #/ mostra os suspeitos e "Os detetives"; #/detetives, a escolha do perfil (11/12)
+let elenco = null;
+const inicio = async (dets) => {
   const lista = $('elenco');
-  if (lista.children.length) return;
+  $('t-elenco').textContent = dets ? 'Escolha o seu perfil' : 'Escolha o seu personagem';
+  $('volta-menu').hidden = !dets;
   try {
-    const elenco = await (await fetch('dados/elenco.json')).json();
-    lista.innerHTML = elenco.map((p) => `<li><a href="#/${p.id}"><span class="elenco-nome">${p.nome}</span><span class="elenco-papel">${p.papel}</span></a></li>`).join('');
+    elenco ||= await (await fetch('dados/elenco.json')).json();
+    lista.innerHTML = (dets ? elenco.find((p) => p.perfis).perfis : elenco).map((p) => `<li><a href="#/${p.id}"><span class="elenco-nome">${p.nome}</span><span class="elenco-papel">${p.papel}</span></a></li>`).join('');
   } catch (e) { lista.innerHTML = '<li class="nota">Não consegui carregar os personagens. Confira a internet e recarregue a página.</li>'; }
 };
 
@@ -146,9 +149,10 @@ const jogador = async (id) => {
 // ---------- rotas ----------
 const rota = () => {
   const r = location.hash.replace(/^#\/?/, '');
-  $('inicio').hidden = !!r; $('jogador').hidden = !r;
+  const menu = !r || r === 'detetives';
+  $('inicio').hidden = !menu; $('jogador').hidden = menu;
   document.title = 'O Jantar das Cinzas';
-  return r ? jogador(r) : inicio();
+  return menu ? inicio(!!r) : jogador(r);
 };
 window.addEventListener('hashchange', rota);
 rota();

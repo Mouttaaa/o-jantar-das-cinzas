@@ -151,3 +151,6 @@ details.turno > :not(summary) + :not(summary) { margin-top: var(--space-md); }
 .convidados b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-md); }
 .convidados .eu img { box-shadow: 0 0 0 2px var(--color-accent); }
 .ficha-retrato { width: 9rem; }
+
+.volta-menu { margin-top: var(--space-md); }
+.volta-menu a { display: inline-flex; align-items: center; min-height: 44px; }
